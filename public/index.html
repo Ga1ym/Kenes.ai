@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenes.ai — Экранның ар жағындағы еркіндік</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        freedom: {
+                            sky: '#0EA5E9',
+                            lightSky: '#E0F2FE',
+                            teal: '#14B8A6',
+                            lightTeal: '#CCFBF1',
+                            cloud: '#F8FAFC',
+                            deep: '#0F172A'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for clean chat aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #BAE6FD;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .breathing-circle {
+            transition: transform 4s ease-in-out, background-color 4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-cyan-50/60 to-teal-50/70 min-h-screen text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-sky-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center text-white shadow-md shadow-sky-200">
+                    <!-- Feather / Bird Freedom Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-sky-600 to-teal-600 bg-clip-text text-transparent">Kenes.ai</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-sky-100 text-sky-700">100% Анонимді</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Виртуалды бедел ме, шынайы болмыс па?</p>
+                </div>
+            </div>
+
+            <!-- Emergency SOS & Breathing Button -->
+            <button onclick="openSosModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold text-sm transition-all shadow-sm active:scale-95">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+                </span>
+                <span>SOS / Тыныстау</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+
+        <!-- Hero Banner (Compact & Inspiring) -->
+        <div class="rounded-3xl bg-gradient-to-r from-sky-500 via-sky-400 to-teal-400 p-5 sm:p-6 text-white shadow-lg shadow-sky-200/60 relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-medium mb-2">
+                    <span>🕊️ Еркіндік пен сенім кеңістігі</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold leading-snug">Экранның ар жағындағы қысымнан арылып, өз болмысыңды сақта!</h2>
+                <p class="text-sky-50 text-sm mt-1.5 leading-relaxed">Мұнда ешкім сені сынамайды. Хейттен қорғану, ішкі күйзелісті бөлісу және шынайы құндылықтарыңды табу үшін ЖИ-тәлімгер әрқашан жаныңда.</p>
+            </div>
+            <!-- Decorative subtle circles -->
+            <div class="absolute -right-8 -bottom-12 w-48 h-48 rounded-full bg-white/10 blur-xl"></div>
+            <div class="absolute right-20 -top-10 w-32 h-32 rounded-full bg-teal-200/20 blur-lg"></div>
+        </div>
+
+        <!-- Feature Navigation Tabs -->
+        <nav class="grid grid-cols-3 gap-2 sm:gap-3 bg-white/80 p-1.5 rounded-2xl border border-sky-100 shadow-sm">
+            <button id="tab-btn-chat" onclick="switchTab('chat')" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all bg-sky-500 text-white shadow-md shadow-sky-200">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+                <span>ЖИ Тәлімгер</span>
+            </button>
+
+            <button id="tab-btn-shield" onclick="switchTab('shield')" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all text-slate-600 hover:bg-sky-50">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>Хейт Қалқаны</span>
+            </button>
+
+            <button id="tab-btn-balance" onclick="switchTab('balance')" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all text-slate-600 hover:bg-sky-50">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span>Тепе-теңдік тесті</span>
+            </button>
+        </nav>
+
+        <!-- ================= TAB 1: ANONYMOUS AI MENTOR CHAT ================= -->
+        <section id="section-chat" class="tab-section flex-1 flex flex-col bg-white rounded-3xl border border-sky-100 shadow-sm overflow-hidden min-h-[480px]">
+            <!-- Chat Header -->
+            <div class="px-5 py-3.5 bg-sky-50/70 border-b border-sky-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></div>
+                    <span class="text-sm font-semibold text-slate-700">Kenes.ai психологиялық қолдау желісі</span>
+                </div>
+                <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-sky-600 font-medium transition">Чатты тазарту</button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 max-h-[420px]">
+                <!-- Welcome AI Message -->
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center text-white text-xs font-bold shrink-0 mt-1">
+                        K
+                    </div>
+                    <div class="bg-sky-50 border border-sky-100 rounded-2xl rounded-tl-none p-4 text-sm text-slate-700 leading-relaxed max-w-[85%] shadow-xs">
+                        <p class="font-semibold text-sky-800 mb-1">Сәлем! Мен — Kenes.ai, сенің анонимді досың әрі тәлімгеріңмін. 🌤️</p>
+                        <p>Әлеуметтік желідегі қысым, хейт, лайк санына алаңдау немесе жай ғана ішіңдегі сырыңды бөліскің келсе — маған еркін жаз. Бұл жерде ешкім сенің аты-жөніңді білмейді және айыптамайды. Бүгін көңіл-күйің қалай?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Demo Scenario Chips -->
+            <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100">
+                <p class="text-[11px] font-medium text-slate-400 mb-2 uppercase tracking-wider">Жылдам сұрақтар (Демо үшін басып көріңіз):</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="sendQuickPrompt('Маған TikTok-та біреулер жаман комментарий жазып, түрімді мазақ қылды. Көңілім қатты түсіп кетті...')" class="text-xs bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-full transition shadow-2xs active:scale-95">
+                        😔 Маған хейт жазды
+                    </button>
+                    <button onclick="sendQuickPrompt('Пост салсам лайк аз жиналады, өзімді достарымнан кем сезінемін. Не істесем болады?')" class="text-xs bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-full transition shadow-2xs active:scale-95">
+                        📉 Лайк аз жиналды
+                    </button>
+                    <button onclick="sendQuickPrompt('Сыныптастарым ортақ чатта мені шеттетіп, скриншоттарымды таратып жатыр. Ешкімге айта алмай жүрмін.')" class="text-xs bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-full transition shadow-2xs active:scale-95">
+                        🛡️ Кибербуллингке тап болдым
+                    </button>
+                    <button onclick="sendQuickPrompt('Әлеуметтік желіде бәрі мінсіз, әдемі, табысты сияқты. Өзіме деген сенімсіздікті қалай жеңемін?')" class="text-xs bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-full transition shadow-2xs active:scale-95">
+                        🌱 Өзіме сенімсізбін
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chat-form" onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 bg-white border-t border-sky-100 flex items-center gap-2 sm:gap-3">
+                <input id="chat-input" type="text" placeholder="Ойыңды еркін жаз... (мысалы: Маған қолдау керек)" autocomplete="off"
+                    class="flex-1 bg-slate-50 border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-100 rounded-2xl px-4 py-3 text-sm outline-none transition">
+                <button id="chat-submit-btn" type="submit" class="bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-semibold px-5 py-3 rounded-2xl shadow-md shadow-sky-200 transition flex items-center gap-2 active:scale-95 disabled:opacity-50">
+                    <span class="hidden sm:inline">Жіберу</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- ================= TAB 2: HATE SHIELD (TOXIC ANALYZER) ================= -->
+        <section id="section-shield" class="tab-section hidden bg-white rounded-3xl border border-sky-100 shadow-sm p-5 sm:p-8 space-y-6">
+            <div class="max-w-2xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold mb-2">🛡️ Психологиялық қорғаныс құралы</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-800">Хейт Қалқаны (Toxic Analyzer)</h3>
+                <p class="text-sm text-slate-600 mt-1">Саған келген жағымсыз комментарийді немесе хейт хабарламаны төменге қой. ЖИ оның неліктен жазылғанын психологиялық тұрғыдан талдап, сабырлы әрі лайықты жауап нұсқаларын береді.</p>
+            </div>
+
+            <!-- Sample Toxic Messages for Demo -->
+            <div>
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Демо мысалдар (Бір батырмамен тексеру):</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="fillToxicSample('Сен сияқтыларға видео түсірудің не керегі бар, түрің де, сөзің де ұят қой 🤮')" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl transition">
+                        Мысал 1: Сырт келбетке тиісу
+                    </button>
+                    <button onclick="fillToxicSample('Ешкімге қызық емессің, өтірік ақылды бола бермеші, бәрібір қолыңнан түк келмейді.')" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl transition">
+                        Мысал 2: Құнсыздандыру және қысым
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="space-y-3">
+                <textarea id="toxic-input" rows="3" placeholder="Келген хейт хабарламаны осында көшіріп қойыңыз..."
+                    class="w-full bg-slate-50 border border-slate-200 focus:border-teal-400 focus:ring-2 focus:ring-teal-100 rounded-2xl p-4 text-sm outline-none transition resize-none"></textarea>
+                <button id="analyze-toxic-btn" onclick="analyzeToxicComment()" class="w-full sm:w-auto bg-gradient-to-r from-teal-500 to-sky-500 hover:from-teal-600 hover:to-sky-600 text-white font-semibold px-6 py-3 rounded-2xl shadow-md shadow-teal-100 transition flex items-center justify-center gap-2 active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span>Хейтті талдау және қорғаныс алу</span>
+                </button>
+            </div>
+
+            <!-- Analysis Result Box -->
+            <div id="toxic-result-container" class="hidden rounded-2xl bg-gradient-to-br from-sky-50 to-teal-50/70 border border-sky-200 p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-sky-200/60 pb-3">
+                    <span class="font-bold text-sky-900 flex items-center gap-2">
+                        <span>✨ ЖИ Психологиялық талдауы</span>
+                    </span>
+                    <span id="toxic-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Талдануда...</span>
+                </div>
+                <div id="toxic-result-content" class="text-sm text-slate-700 leading-relaxed space-y-3">
+                    <!-- AI Response injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: VIRTUAL PRESTIGE VS REAL SELF TEST ================= -->
+        <section id="section-balance" class="tab-section hidden bg-white rounded-3xl border border-sky-100 shadow-sm p-5 sm:p-8 space-y-6">
+            <div class="max-w-2xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold mb-2">🧭 Өзін-өзі тану</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-800">Виртуалды бедел ме, шынайы болмыс па?</h3>
+                <p class="text-sm text-slate-600 mt-1">4 қарапайым сұраққа жауап беріп, әлеуметтік желі мен шынайы өмір арасындағы тепе-теңдік деңгейіңді тексер.</p>
+            </div>
+
+            <div id="quiz-container" class="space-y-5">
+                <!-- Question 1 -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+                    <p class="font-semibold text-sm text-slate-800">1. Әлеуметтік желіге сурет немесе видео салғаннан кейін лайк санын қаншалықты жиі тексересің?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q1" value="1" class="accent-sky-500"> Сирек, мен үшін маңызды емес
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q1" value="2" class="accent-sky-500"> Кейде қарап тұрамын
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q1" value="3" class="accent-sky-500"> Әр 5 минут сайын тексеремін
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+                    <p class="font-semibold text-sm text-slate-800">2. Басқалардың әдемі, мінсіз өмірін көргенде өзіңді қалай сезінесің?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q2" value="1" class="accent-sky-500"> Бұл тек экрандағы образ екенін білемін
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q2" value="2" class="accent-sky-500"> Кейде өзімді салыстырып қоямын
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q2" value="3" class="accent-sky-500"> Көңіл-күйім түсіп, өзімді кем сезінемін
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+                    <p class="font-semibold text-sm text-slate-800">3. Достарыңмен кездескенде телефонға көп қарайсың ба, әлде шынайы әңгімеге көңіл бөлесің бе?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q3" value="1" class="accent-sky-500"> Телефонды шетке қойып, еркін сөйлесемін
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q3" value="2" class="accent-sky-500"> Сторис түсіру үшін ғана аламын
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q3" value="3" class="accent-sky-500"> Көбіне лента қарап отырамын
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+                    <p class="font-semibold text-sm text-slate-800">4. Интернетте біреу жағымсыз пікір жазса, ол сенің күніңе қалай әсер етеді?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q4" value="1" class="accent-sky-500"> Бұғаттаймын да, ұмытып кетемін
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q4" value="2" class="accent-sky-500"> Біраз уақыт ойланып жүремін
+                        </label>
+                        <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-xs font-medium">
+                            <input type="radio" name="q4" value="3" class="accent-sky-500"> Қатты уайымдап, өзімді кінәлаймын
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="calculateBalanceResult()" class="bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-sky-600 text-white font-semibold px-6 py-3 rounded-2xl shadow-md shadow-sky-100 transition active:scale-95">
+                    Нәтижені көру ✨
+                </button>
+            </div>
+
+            <!-- Quiz Result Card -->
+            <div id="quiz-result" class="hidden rounded-3xl bg-gradient-to-r from-sky-50 to-teal-50 border border-sky-200 p-6 space-y-3">
+                <h4 id="quiz-result-title" class="text-lg font-extrabold text-sky-900"></h4>
+                <p id="quiz-result-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+                <div id="quiz-result-tips" class="pt-2 space-y-1.5 text-xs font-medium text-teal-800"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 text-center text-xs text-slate-400">
+        <p>Kenes.ai — Жасөспірімдердің цифрлық еркіндігі мен менталды саулығын қолдау платформасы • 100% Құпия әрі Қауіпсіз</p>
+    </footer>
+
+    <!-- ================= SOS & BREATHING MODAL ================= -->
+    <div id="sos-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sky-100 space-y-5 relative animate-float" style="animation: none;">
+            <button onclick="closeSosModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
+            
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold mb-1">Шұғыл қолдау және тынышталу</span>
+                <h3 class="text-xl font-extrabold text-slate-800">Сен жалғыз емессің! 💙</h3>
+                <p class="text-xs text-slate-500 mt-1">Егер қатты уайымдап тұрсаң, алдымен терең тыныс ал немесе тегін сенім телефондарына қоңырау шал.</p>
+            </div>
+
+            <!-- Interactive Breathing Exercise -->
+            <div class="bg-sky-50/80 rounded-2xl p-4 text-center space-y-3 border border-sky-100">
+                <p class="text-xs font-semibold text-sky-800">Еркін тыныстау жаттығуы (4-4-4)</p>
+                <div class="flex justify-center py-2">
+                    <div id="breath-circle" class="breathing-circle w-24 h-24 rounded-full bg-gradient-to-tr from-sky-400 to-teal-300 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-sky-200">
+                        Бастау
+                    </div>
+                </div>
+                <button id="breath-btn" onclick="toggleBreathing()" class="text-xs bg-white hover:bg-sky-100 text-sky-700 font-semibold px-4 py-1.5 rounded-full border border-sky-200 transition">
+                    Жаттығуды бастау
+                </button>
+            </div>
+
+           
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg transition-all"></div>
+
+    <script>
+        // ==========================================
+        // 1. GEMINI API INTEGRATION (CORE AI ENGINE)
+        // ==========================================
+        const apiUrl = '/api/chat';
+// System instruction defining Kenes.ai's empathetic Kazakh mentor persona
+        const MENTOR_SYSTEM_PROMPT = `
+Сен — "Kenes.ai" платформасының жасөспірімдерге арналған мейірімді, парасатты, заманауи ЖИ-тәлімгерісің. 
+Тақырып: "Экранның ар жағындағы мен: виртуалды бедел ме, шынайы болмыс па?".
+Міндетің:
+1. Қазақ тілінде табиғи, жылы, жасөспірімдерге түсінікті әрі қолдау көрсететін тілде сөйле.
+2. Ешқашан баланы айыптама, сынама немесе мораль оқыма. Алдымен оның сезімін қабылдап, қолдау білдір ("Сенің бұлай сезінуің орынды...", "Сен жалғыз емессің...").
+3. Әлеуметтік желідегі лайк, хейт, кибербуллинг — уақытша виртуалды нәрсе екенін, ал оның шынайы болмысы мен құндылығы экрандағы сандармен өлшенбейтінін түсіндір.
+4. Қажет болса, нақты 2-3 қауіпсіз әрекет ұсын (мысалы: хейтерді бұғаттау, дәлел ретінде скриншот жасау, сенімді ересекке немесе мектеп психологіне айту).
+5. Жауабың тым ұзақ болмасын (3-5 қысқа абзацтан аспасын), оқуға жеңіл болсын.
+`;
+
+        const TOXIC_ANALYZER_SYSTEM_PROMPT = `
+Сен — кибербуллинг пен онлайн хейтті талдайтын психологиялық қорғаныс көмекшісісің ("Kenes.ai Хейт Қалқаны").
+Пайдаланушы өзіне жазылған жағымсыз/хейт хабарламаны жібереді.
+Қазақ тілінде мына құрылым бойынша нақты, жігерлендіретін жауап бер:
+1. **Уыттылық деңгейі:** (Төмен / Орташа / Жоғары кибербуллинг).
+2. **Неліктен бұлай жазды? (Психологиялық талдау):** Хейтердің бұл сөздері жәбірленушіге емес, хейтердің өз ішкі комплекстеріне, агрессиясына немесе назар аударту ниетіне байланысты екенін қысқаша түсіндір.
+3. **Сабырлы жауап нұсқалары (2 нұсқа):** Дәрежесін түсірмейтін, эмоционалды түрде ілінбейтін 2 қысқа жауап үлгісі.
+4. **Қауіпсіздік кеңесі:** Бұғаттау, шағымдану (Report) және скриншот сақтау туралы қысқаша еске салу.
+`;
+
+        // Helper function for exponential backoff API fetch
+        async function callGeminiAPI(userText, systemPrompt) {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userText, systemPrompt })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || `Сервер қатесі: ${response.status}`);
+            }
+            if (!data.reply) throw new Error('Жауап бос келді');
+            return data.reply;
+        }
+
+        // Format simple markdown bold & line breaks for clean display
+        function formatText(text) {
+            return escapeHtml(text)
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-semibold">$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // ==========================================
+        // 2. TAB NAVIGATION LOGIC
+        // ==========================================
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-white', 'shadow-md', 'shadow-sky-200');
+                btn.classList.add('text-slate-600', 'hover:bg-sky-50');
+            });
+
+            // Show active section
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-sky-50');
+            activeBtn.classList.add('bg-sky-500', 'text-white', 'shadow-md', 'shadow-sky-200');
+        }
+
+        // ==========================================
+        // 3. ANONYMOUS MENTOR CHAT LOGIC
+        // ==========================================
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const chatSubmitBtn = document.getElementById('chat-submit-btn');
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;',
+                '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function appendMessage(sender, text, isLoading = false) {
+            const wrapper = document.createElement('div');
+            wrapper.className = sender === 'user' 
+                ? 'flex items-start justify-end gap-3' 
+                : 'flex items-start gap-3';
+
+            if (sender === 'user') {
+                wrapper.innerHTML = `
+                    <div class="bg-gradient-to-r from-sky-500 to-teal-500 text-white rounded-2xl rounded-tr-none p-3.5 text-sm leading-relaxed max-w-[82%] shadow-sm">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            } else {
+                const loadingId = isLoading ? 'ai-typing-indicator' : '';
+                wrapper.id = loadingId;
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center text-white text-xs font-bold shrink-0 mt-1">
+                        K
+                    </div>
+                    <div class="bg-sky-50 border border-sky-100 rounded-2xl rounded-tl-none p-4 text-sm text-slate-700 leading-relaxed max-w-[85%] shadow-2xs">
+                        ${isLoading ? '<span class="inline-flex items-center gap-1.5 text-sky-600 font-medium"><span class="w-2 h-2 bg-sky-500 rounded-full animate-bounce"></span><span class="w-2 h-2 bg-sky-500 rounded-full animate-bounce" style="animation-delay: 0.15s"></span><span class="w-2 h-2 bg-sky-500 rounded-full animate-bounce" style="animation-delay: 0.3s"></span> Ойланып жатырмын...</span>' : formatText(text)}
+                    </div>
+                `;
+            }
+
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function processChatMessage(messageText) {
+            if (!messageText.trim()) return;
+
+            appendMessage('user', messageText);
+            chatInput.value = '';
+            chatInput.disabled = true;
+            chatSubmitBtn.disabled = true;
+
+            appendMessage('ai', '', true);
+
+            try {
+                const aiResponse = await callGeminiAPI(messageText, MENTOR_SYSTEM_PROMPT);
+                const typingEl = document.getElementById('ai-typing-indicator');
+                if (typingEl) typingEl.remove();
+                appendMessage('ai', aiResponse);
+            } catch (error) {
+                const typingEl = document.getElementById('ai-typing-indicator');
+                if (typingEl) typingEl.remove();
+                appendMessage('ai', 'Кешір, байланыс сәл үзіліп қалды. Бірақ мен әрқашан сені қолдаймын! Тағы бір рет жазып көрші. 🌤️');
+            } finally {
+                chatInput.disabled = false;
+                chatSubmitBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            processChatMessage(chatInput.value);
+        }
+
+        function sendQuickPrompt(text) {
+            processChatMessage(text);
+        }
+
+        function clearChat() {
+            chatMessages.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center text-white text-xs font-bold shrink-0 mt-1">K</div>
+                    <div class="bg-sky-50 border border-sky-100 rounded-2xl rounded-tl-none p-4 text-sm text-slate-700 leading-relaxed max-w-[85%]">
+                        <p class="font-semibold text-sky-800 mb-1">Жаңа парақтан бастайық! 🌤️</p>
+                        <p>Сені не толғандырып жүр? Еркін жаза бер, мен мұқият тыңдаймын.</p>
+                    </div>
+                </div>
+            `;
+            showToast('Чат тарихы тазартылды');
+        }
+
+        // ==========================================
+        // 4. HATE SHIELD (TOXIC ANALYZER) LOGIC
+        // ==========================================
+        function fillToxicSample(sampleText) {
+            document.getElementById('toxic-input').value = sampleText;
+        }
+
+        async function analyzeToxicComment() {
+            const toxicText = document.getElementById('toxic-input').value.trim();
+            if (!toxicText) {
+                showToast('Алдымен талданатын хабарламаны жазыңыз немесе мысалды таңдаңыз');
+                return;
+            }
+
+            const btn = document.getElementById('analyze-toxic-btn');
+            const container = document.getElementById('toxic-result-container');
+            const badge = document.getElementById('toxic-badge');
+            const content = document.getElementById('toxic-result-content');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>Талданып жатыр...</span>';
+            container.classList.remove('hidden');
+            badge.textContent = 'ЖИ тексеруде...';
+            badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800';
+            content.innerHTML = '<p class="text-sky-700 animate-pulse">Хабарламаның психологиялық астары талдануда, сәл күте тұрыңыз...</p>';
+
+            try {
+                const analysis = await callGeminiAPI(`Мына хейт хабарламаны талдап бер: "${toxicText}"`, TOXIC_ANALYZER_SYSTEM_PROMPT);
+                badge.textContent = 'Қорғаныс дайын 🛡️';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800';
+                content.innerHTML = formatText(analysis);
+            } catch (error) {
+                badge.textContent = 'Қате';
+                content.innerHTML = '<p class="text-rose-600">Талдау кезінде қате шықты. Қайта басып көріңіз.</p>';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span>Хейтті талдау және қорғаныс алу</span>
+                `;
+            }
+        }
+
+        // ==========================================
+        // 5. VIRTUAL VS REAL BALANCE QUIZ LOGIC
+        // ==========================================
+        function calculateBalanceResult() {
+            let total = 0;
+            for (let i = 1; i <= 4; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) {
+                    showToast(`Барлық 4 сұраққа жауап беріңіз (${i}-сұрақ бос тұр)`);
+                    return;
+                }
+                total += parseInt(selected.value);
+            }
+
+            const resultBox = document.getElementById('quiz-result');
+            const title = document.getElementById('quiz-result-title');
+            const desc = document.getElementById('quiz-result-desc');
+            const tips = document.getElementById('quiz-result-tips');
+
+            resultBox.classList.remove('hidden');
+
+            if (total <= 6) {
+                title.textContent = '🌟 Шынайы болмыс иесі (Тепе-теңдік: 90%)';
+                desc.textContent = 'Керемет! Сен әлеуметтік желіні тек құрал ретінде пайдаланасың, ал өзіңнің шынайы құндылығыңды лайк пен пікірлерге тәуелді етпейсің. Ішкі еркіндігің мықты!';
+                tips.innerHTML = `
+                    <p>✅ Кеңес: Осы бағытыңнан тайма және достарыңа да цифрлық сауаттылық үлгісін көрсет.</p>
+                `;
+            } else if (total <= 9) {
+                title.textContent = '🌤️ Ізденіс үстіндегі тепе-теңдік (55%)';
+                desc.textContent = 'Сен шынайы өмірді бағалайсың, бірақ кейде әлеуметтік желідегі «мінсіз образдар» мен лайк саны көңіл-күйіңе әсер етеді. Бұл — қалыпты жағдай, бастысы оны дер кезінде байқау.';
+                tips.innerHTML = `
+                    <p>💡 1-қадам: Ұйықтар алдында 1 сағат телефонсыз «цифрлық демалыс» жасап көр.</p>
+                    <p>💡 2-қадам: Саған қысым түсіретін немесе негатив тарататын аккаунттардан жазылуды тоқтат (Unfollow).</p>
+                `;
+            } else {
+                title.textContent = '🕊️ Виртуалды қысымнан босау уақыты келді (25%)';
+                desc.textContent = 'Қазір әлеуметтік желідегі сандар мен өзгелердің пікірі саған қатты салмақ салып жүр. Есіңде болсын: экранның ар жағындағы бедел — уақытша, ал сенің шынайы болмысың — қайталанбас құндылық!';
+                tips.innerHTML = `
+                    <p>💙 1-қадам: «ЖИ Тәлімгер» бөліміне өтіп, ішіңдегі уайымды бөліс.</p>
+                    <p>💙 2-қадам: Бүгін сүйікті ісіңмен (спорт, сурет, серуен, кітап) телефонсыз 40 минут айналыс.</p>
+                `;
+            }
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // ==========================================
+        // 6. SOS MODAL & BREATHING EXERCISE LOGIC
+        // ==========================================
+        let breathInterval = null;
+        let isBreathing = false;
+
+        function openSosModal() {
+            document.getElementById('sos-modal').classList.remove('hidden');
+        }
+
+        function closeSosModal() {
+            document.getElementById('sos-modal').classList.add('hidden');
+            stopBreathing();
+        }
+
+        function toggleBreathing() {
+            if (isBreathing) {
+                stopBreathing();
+            } else {
+                startBreathing();
+            }
+        }
+
+        function startBreathing() {
+            isBreathing = true;
+            const circle = document.getElementById('breath-circle');
+            const btn = document.getElementById('breath-btn');
+            btn.textContent = 'Тоқтату';
+
+            const steps = [
+                { text: 'Тыныс ал...', scale: 'scale(1.25)', color: 'from-teal-400 to-sky-400' },
+                { text: 'Ұстап тұр...', scale: 'scale(1.25)', color: 'from-sky-500 to-teal-500' },
+                { text: 'Еркін шығар...', scale: 'scale(0.95)', color: 'from-sky-300 to-cyan-300' }
+            ];
+            let stepIndex = 0;
+
+            function runStep() {
+                const current = steps[stepIndex];
+                circle.textContent = current.text;
+                circle.style.transform = current.scale;
+                stepIndex = (stepIndex + 1) % steps.length;
+            }
+
+            runStep();
+            breathInterval = setInterval(runStep, 4000);
+        }
+
+        function stopBreathing() {
+            isBreathing = false;
+            clearInterval(breathInterval);
+            const circle = document.getElementById('breath-circle');
+            const btn = document.getElementById('breath-btn');
+            circle.textContent = 'Бастау';
+            circle.style.transform = 'scale(1)';
+            btn.textContent = 'Жаттығуды бастау';
+        }
+    </script>
+</body>
+</html>
